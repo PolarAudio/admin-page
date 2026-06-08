@@ -20,6 +20,7 @@ const CreateBookingForm = ({ onCreate, onCancel, currentUser, users, isSubmittin
         paymentStatus: 'pending',
         selectedEquipment: [], // New state for selected equipment
         cdjCount: 2,
+        notes: '',
     });
     const [isExistingUser, setIsExistingUser] = useState(false);
     const [selectedUserId, setSelectedUserId] = useState('');
@@ -91,6 +92,7 @@ const CreateBookingForm = ({ onCreate, onCancel, currentUser, users, isSubmittin
                     paymentStatus: formData.paymentStatus,
                     equipment: selectedEquipment.map(eq => ({ id: eq.id, name: eq.name, type: eq.type, category: eq.category })),
                     cdjCount: selectedEquipment.some(eq => eq.name === 'Pioneer CDJ-3000') ? formData.cdjCount : null,
+                    notes: formData.notes || '',
                 },
                 userId: selectedUser.id,
                 userName: selectedUser.displayName,
@@ -128,6 +130,7 @@ const CreateBookingForm = ({ onCreate, onCancel, currentUser, users, isSubmittin
                         paymentStatus: formData.paymentStatus,
                         equipment: selectedEquipment.map(eq => ({ id: eq.id, name: eq.name, type: eq.type, category: eq.category })),
                         cdjCount: selectedEquipment.some(eq => eq.name === 'Pioneer CDJ-3000') ? formData.cdjCount : null,
+                        notes: formData.notes || '',
                     },
                     userId: finalUserId,
                     userName: finalUserName,
@@ -218,6 +221,18 @@ const CreateBookingForm = ({ onCreate, onCancel, currentUser, users, isSubmittin
                     <option value="pending">Pending</option>
                     <option value="paid">Paid</option>
                 </select>
+            </div>
+            <div>
+                <label htmlFor="create-notes" className="block text-sm font-medium text-gray-300 mb-1">Notes / Special Requests (Optional)</label>
+                <textarea
+                    id="create-notes"
+                    name="notes"
+                    value={formData.notes || ''}
+                    onChange={handleChange}
+                    rows="3"
+                    className="w-full p-3 border border-gray-600 rounded-xl bg-gray-900 text-white focus:ring focus:ring-orange-500 placeholder-gray-400 text-sm resize-none"
+                    placeholder="E.g., special setup requests, custom hours, etc."
+                />
             </div>
             <div className="bg-gray-800 shadow-2xl rounded-2xl p-8 mb-6 border border-gray-700">
                 <h2 className="text-2xl font-semibold text-orange-300 mb-6">🎛️ Select Equipment</h2>
@@ -484,6 +499,7 @@ const AdminPage = ({ app, isAdmin, currentUser }) => {
                         status: updatedData.status, // Add status to the request
                         equipment: updatedData.equipment.map(eq => ({ id: eq.id, name: eq.name, type: eq.type, category: eq.category })),
                         cdjCount: updatedData.cdjCount,
+                        notes: updatedData.notes || '',
                     },
                     editingBookingId: id,
                     userId: updatedData.userId,

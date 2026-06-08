@@ -38,6 +38,12 @@ const BookingDetailsModal = ({ show, onClose, booking }) => {
                 <p><strong>Status:</strong> <span className={`font-semibold ${booking.status === 'booking confirmed' ? 'text-green-400' : 'text-yellow-400'}`}>{booking.status}</span></p>
                 <p><strong>Booking ID:</strong> {booking.id}</p>
                 {booking.calendarEventId && <p><strong>Calendar Event ID:</strong> {booking.calendarEventId}</p>}
+                {booking.notes && (
+                    <div className="mt-2 p-3 bg-gray-700 rounded-lg border border-orange-500/30">
+                        <strong>User Notes:</strong>
+                        <p className="text-orange-200 mt-1 italic whitespace-pre-wrap">"{booking.notes}"</p>
+                    </div>
+                )}
                 {booking.equipment && booking.equipment.length > 0 && (
                     <div>
                         <strong>Equipment:</strong>

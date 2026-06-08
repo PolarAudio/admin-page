@@ -129,6 +129,18 @@ const EditBookingForm = ({ booking, onUpdate, onCancel, isSubmitting }) => {
                 </div>
             )}
             <div>
+                <label htmlFor="edit-notes" className="block text-sm font-medium text-gray-300 mb-1">User Notes</label>
+                <textarea
+                    id="edit-notes"
+                    name="notes"
+                    value={formData.notes || ''}
+                    onChange={handleChange}
+                    rows="3"
+                    className="w-full p-3 border border-gray-600 rounded-xl bg-gray-900 text-white focus:ring focus:ring-orange-500 placeholder-gray-400 text-sm resize-none"
+                    placeholder="User notes..."
+                />
+            </div>
+            <div>
                 <label className="block text-sm font-medium text-gray-300 mb-1">Equipment</label>
                 <div className="grid grid-cols-2 gap-2">
                     {DJ_EQUIPMENT.map((equipment) => (
