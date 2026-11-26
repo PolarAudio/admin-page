@@ -144,7 +144,11 @@ const CreateBookingForm = ({ onCreate, onCancel, currentUser, users, isSubmittin
         }
 
         console.log("Sending booking payload with userEmail:", bookingPayload.userEmail);
-        onCreate(bookingPayload);
+        try {
+            await onCreate(bookingPayload);
+        } catch (err) {
+            setCreationError(err.message || 'Failed to create booking.');
+        }
     };
 	const toggleEquipment = useCallback((equipment) => {
         setSelectedEquipment(prev => prev.some(item => item.id === equipment.id)
@@ -459,8 +463,8 @@ const AdminPage = ({ app, isAdmin, currentUser }) => {
             });
 
             if (!response.ok) {
-                const errorData = await response.json();
-                throw new Error(errorData.message || 'Failed to create booking');
+                const errorData = await response.json().catch(() => ({}));
+                throw new Error(errorData.error || errorData.message || 'Failed to create booking');
             }
 
             const result = await response.json();
@@ -469,6 +473,7 @@ const AdminPage = ({ app, isAdmin, currentUser }) => {
             fetchBookings();
         } catch (err) {
             console.error("handleCreateBooking: Error creating booking:", err);
+            throw err;
         } finally {
             setIsCreateFormSubmitting(false);
         }
